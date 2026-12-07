@@ -1,6 +1,8 @@
 # EuPC Annual Conference 2027 — website
 
-Website for the annual conference of European Plastics Converters (EuPC), hosted on [Railway](https://railway.com).
+Website for the annual conference of European Plastics Converters (EuPC), published with GitHub Pages.
+
+Live site: https://khatunazabakhidze.github.io/EuPC-Events/
 
 ## Updating the content
 
@@ -20,35 +22,34 @@ Website for the annual conference of European Plastics Converters (EuPC), hosted
 
 - To **hide a whole section** (and its menu link), set `enabled: false` on it.
 - Lines marked `TODO` are placeholders to replace before going live.
-- Editing on GitHub: open the file, click the pencil icon, edit, then **Commit changes**. Railway redeploys automatically within a minute or two.
+- Editing on GitHub: open the file, click the pencil icon, edit, then **Commit changes**. The site updates automatically within a minute or two (progress is shown under the **Actions** tab).
 
-## Deploying on Railway
+> This repository is public: everything committed here, including earlier versions, can be seen by anyone. Only add information that is ready to be published.
 
-1. In Railway: **New Project → Deploy from GitHub repo →** select `EuPC-Events`.
-2. Railway detects Node.js and runs `npm start` (`node server.js`). No environment variables are needed.
-3. In the service's **Settings → Networking**, click **Generate Domain** (or add a custom domain such as `conference.eupc.org`).
+## Publishing (one-time setup)
 
-Health check: `/health`.
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. Every change saved to `main` is then published by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+3. Optional custom domain (e.g. `conference.eupc.org`): enter it under **Settings → Pages → Custom domain** and add the DNS record GitHub shows.
 
-## Running locally (optional)
+## Previewing locally (optional)
 
-Requires Node.js 18+:
+Open `public/index.html` through any local web server, for example from the `public` folder:
 
 ```
-npm start
+npx serve
 ```
-
-Then open http://localhost:3000.
 
 ## Structure
 
 ```
-server.js          tiny static web server (no dependencies)
-railway.json       Railway deploy settings
+.github/workflows/pages.yml   publishes the site
 public/
-  index.html       page layout
-  content.js       ← ALL conference content
-  app.js           builds the page from content.js
-  styles.css       EuPC blue & yellow design
-  assets/          logo, hero picture, speaker photos, sponsor logos
+  index.html                  page layout
+  content.js                  ← ALL conference content
+  app.js                      builds the page from content.js
+  styles.css                  EuPC blue & yellow design
+  assets/                     logo, hero picture, speaker photos, sponsor logos
 ```
+
+© European Plastics Converters (EuPC). All rights reserved. The EuPC name and logo may not be reused without permission.
